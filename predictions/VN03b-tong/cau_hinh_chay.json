@@ -1,0 +1,16 @@
+{
+ "ghi_chu": "Dựng lại ngày 16/12/2026. Lần chạy gốc (16/10/2026) không lưu tham số --ghep; thành phần dưới đây được xác minh bằng src/xac_minh_ghep.py, khớp ket_qua_nang_cap.csv đến 0,01 điểm ở cả 4 protocol.",
+ "mo_hinh": {
+  "ain_dangguon": {"kien_truc": "osnet_ain_x1_0", "checkpoint": "models/osnet_ain_x1_0_dangguon_msdc.pth"},
+  "ain_imagenet": {"kien_truc": "osnet_ain_x1_0", "checkpoint": "checkpoints/VN03b-ain-imagenet/model.pth"},
+  "ain_tiep": {"kien_truc": "osnet_ain_x1_0", "checkpoint": "checkpoints/VN03b-ain-tiep/model.pth"},
+  "bot_r50": {"kien_truc": "bot_r50", "checkpoint": "checkpoints/VN03b-bot-r50/model.pth"}
+ },
+ "ghep": {
+  "ghep_2osnet": ["ain_imagenet", "ain_tiep"],
+  "ghep_bot_osnet": ["ain_imagenet", "bot_r50"],
+  "ghep_3": ["ain_imagenet", "ain_tiep", "bot_r50"]
+ },
+ "rerank": true,
+ "bootstrap": 1000
+}

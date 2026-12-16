@@ -1,0 +1,207 @@
+
+=== exp1_aerial_to_cctv: 2356 query, 6347 gallery ===
+  nạp 323/326 tensor, bỏ 3 tensor lệch (thường là tầng phân loại)
+  ain_dangguon|khong_flip|thuong                R1  33.79  mAP  22.24
+  ain_dangguon|khong_flip|thuong+cung_buoi      R1  55.98  mAP  43.84
+  rerank ain_dangguon...
+  ain_dangguon|flip|thuong                      R1  33.40  mAP  22.35
+  ain_dangguon|flip|thuong+cung_buoi            R1  56.28  mAP  44.03
+  ain_dangguon|flip|rerank                      R1  33.74  mAP  28.95
+  ain_dangguon|flip|rerank+cung_buoi            R1  56.20  mAP  48.72
+  ain_imagenet|khong_flip|thuong                R1  79.80  mAP  68.55
+  ain_imagenet|khong_flip|thuong+cung_buoi      R1  86.88  mAP  79.43
+  rerank ain_imagenet...
+  ain_imagenet|flip|thuong                      R1  80.22  mAP  69.47
+  ain_imagenet|flip|thuong+cung_buoi            R1  87.31  mAP  80.20
+  ain_imagenet|flip|rerank                      R1  82.81  mAP  82.07
+  ain_imagenet|flip|rerank+cung_buoi            R1  88.29  mAP  87.27
+  ain_tiep|khong_flip|thuong                    R1  76.61  mAP  66.65
+  ain_tiep|khong_flip|thuong+cung_buoi          R1  86.21  mAP  79.21
+  rerank ain_tiep...
+  ain_tiep|flip|thuong                          R1  76.66  mAP  67.42
+  ain_tiep|flip|thuong+cung_buoi                R1  86.88  mAP  79.82
+  ain_tiep|flip|rerank                          R1  83.15  mAP  81.33
+  ain_tiep|flip|rerank+cung_buoi                R1  89.77  mAP  88.13
+  bot_r50|khong_flip|thuong                     R1  81.58  mAP  72.31
+  bot_r50|khong_flip|thuong+cung_buoi           R1  88.12  mAP  82.09
+  rerank bot_r50...
+  bot_r50|flip|thuong                           R1  82.22  mAP  73.23
+  bot_r50|flip|thuong+cung_buoi                 R1  88.24  mAP  82.63
+  bot_r50|flip|rerank                           R1  82.68  mAP  81.90
+  bot_r50|flip|rerank+cung_buoi                 R1  86.46  mAP  86.51
+  ghep_2osnet|khong_flip|thuong                 R1  82.68  mAP  73.75
+  ghep_2osnet|khong_flip|thuong+cung_buoi       R1  89.05  mAP  83.70
+  rerank ghep_2osnet...
+  ghep_2osnet|flip|thuong                       R1  82.98  mAP  74.38
+  ghep_2osnet|flip|thuong+cung_buoi             R1  89.18  mAP  84.17
+  ghep_2osnet|flip|rerank                       R1  85.19  mAP  84.98
+  ghep_2osnet|flip|rerank+cung_buoi             R1  91.00  mAP  90.20
+  ghep_bot_osnet|khong_flip|thuong              R1  86.84  mAP  77.78
+  ghep_bot_osnet|khong_flip|thuong+cung_buoi    R1  91.34  mAP  85.58
+  rerank ghep_bot_osnet...
+  ghep_bot_osnet|flip|thuong                    R1  86.54  mAP  78.39
+  ghep_bot_osnet|flip|thuong+cung_buoi          R1  91.47  mAP  86.00
+  ghep_bot_osnet|flip|rerank                    R1  86.63  mAP  86.08
+  ghep_bot_osnet|flip|rerank+cung_buoi          R1  90.41  mAP  89.64
+  ghep_3|khong_flip|thuong                      R1  87.27  mAP  79.27
+  ghep_3|khong_flip|thuong+cung_buoi            R1  91.51  mAP  86.89
+  rerank ghep_3...
+  ghep_3|flip|thuong                            R1  88.03  mAP  79.85
+  ghep_3|flip|thuong+cung_buoi                  R1  92.11  mAP  87.16
+  ghep_3|flip|rerank                            R1  87.48  mAP  87.14
+  ghep_3|flip|rerank+cung_buoi                  R1  91.09  mAP  90.77
+
+=== exp2_aerial_to_wearable: 2209 query, 12912 gallery ===
+  ain_dangguon|khong_flip|thuong                R1  26.48  mAP  15.64
+  ain_dangguon|khong_flip|thuong+cung_buoi      R1  50.20  mAP  36.61
+  rerank ain_dangguon...
+  ain_dangguon|flip|thuong                      R1  27.12  mAP  15.91
+  ain_dangguon|flip|thuong+cung_buoi            R1  51.11  mAP  36.96
+  ain_dangguon|flip|rerank                      R1  27.21  mAP  18.75
+  ain_dangguon|flip|rerank+cung_buoi            R1  50.79  mAP  38.58
+  ain_imagenet|khong_flip|thuong                R1  82.44  mAP  70.43
+  ain_imagenet|khong_flip|thuong+cung_buoi      R1  88.82  mAP  80.98
+  rerank ain_imagenet...
+  ain_imagenet|flip|thuong                      R1  82.44  mAP  71.38
+  ain_imagenet|flip|thuong+cung_buoi            R1  88.95  mAP  81.68
+  ain_imagenet|flip|rerank                      R1  84.02  mAP  84.07
+  ain_imagenet|flip|rerank+cung_buoi            R1  90.00  mAP  89.66
+  ain_tiep|khong_flip|thuong                    R1  78.45  mAP  66.33
+  ain_tiep|khong_flip|thuong+cung_buoi          R1  88.09  mAP  80.05
+  rerank ain_tiep...
+  ain_tiep|flip|thuong                          R1  78.41  mAP  67.24
+  ain_tiep|flip|thuong+cung_buoi                R1  88.50  mAP  80.66
+  ain_tiep|flip|rerank                          R1  81.53  mAP  82.32
+  ain_tiep|flip|rerank+cung_buoi                R1  89.95  mAP  89.66
+  bot_r50|khong_flip|thuong                     R1  86.33  mAP  75.25
+  bot_r50|khong_flip|thuong+cung_buoi           R1  91.63  mAP  85.10
+  rerank bot_r50...
+  bot_r50|flip|thuong                           R1  85.92  mAP  76.31
+  bot_r50|flip|thuong+cung_buoi                 R1  91.67  mAP  85.73
+  bot_r50|flip|rerank                           R1  84.29  mAP  83.01
+  bot_r50|flip|rerank+cung_buoi                 R1  90.63  mAP  89.48
+  ghep_2osnet|khong_flip|thuong                 R1  84.56  mAP  75.29
+  ghep_2osnet|khong_flip|thuong+cung_buoi       R1  91.22  mAP  85.13
+  rerank ghep_2osnet...
+  ghep_2osnet|flip|thuong                       R1  84.70  mAP  75.84
+  ghep_2osnet|flip|thuong+cung_buoi             R1  91.49  mAP  85.45
+  ghep_2osnet|flip|rerank                       R1  85.74  mAP  86.13
+  ghep_2osnet|flip|rerank+cung_buoi             R1  91.76  mAP  91.40
+  ghep_bot_osnet|khong_flip|thuong              R1  89.32  mAP  80.69
+  ghep_bot_osnet|khong_flip|thuong+cung_buoi    R1  93.12  mAP  87.96
+  rerank ghep_bot_osnet...
+  ghep_bot_osnet|flip|thuong                    R1  89.27  mAP  81.29
+  ghep_bot_osnet|flip|thuong+cung_buoi          R1  93.16  mAP  88.31
+  ghep_bot_osnet|flip|rerank                    R1  87.14  mAP  86.86
+  ghep_bot_osnet|flip|rerank+cung_buoi          R1  91.90  mAP  91.60
+  ghep_3|khong_flip|thuong                      R1  88.86  mAP  81.51
+  ghep_3|khong_flip|thuong+cung_buoi            R1  93.30  mAP  88.69
+  rerank ghep_3...
+  ghep_3|flip|thuong                            R1  89.59  mAP  82.02
+  ghep_3|flip|thuong+cung_buoi                  R1  93.53  mAP  89.00
+  ghep_3|flip|rerank                            R1  88.00  mAP  87.82
+  ghep_3|flip|rerank+cung_buoi                  R1  92.53  mAP  92.35
+
+=== exp4_cctv_to_aerial: 1811 query, 14362 gallery ===
+  ain_dangguon|khong_flip|thuong                R1  27.94  mAP  19.48
+  ain_dangguon|khong_flip|thuong+cung_buoi      R1  50.19  mAP  40.75
+  rerank ain_dangguon...
+  ain_dangguon|flip|thuong                      R1  27.17  mAP  19.65
+  ain_dangguon|flip|thuong+cung_buoi            R1  50.52  mAP  41.12
+  ain_dangguon|flip|rerank                      R1  25.46  mAP  26.14
+  ain_dangguon|flip|rerank+cung_buoi            R1  49.70  mAP  45.06
+  ain_imagenet|khong_flip|thuong                R1  78.02  mAP  67.66
+  ain_imagenet|khong_flip|thuong+cung_buoi      R1  85.37  mAP  78.32
+  rerank ain_imagenet...
+  ain_imagenet|flip|thuong                      R1  77.97  mAP  68.44
+  ain_imagenet|flip|thuong+cung_buoi            R1  85.42  mAP  78.82
+  ain_imagenet|flip|rerank                      R1  79.79  mAP  80.55
+  ain_imagenet|flip|rerank+cung_buoi            R1  86.20  mAP  86.62
+  ain_tiep|khong_flip|thuong                    R1  76.15  mAP  65.25
+  ain_tiep|khong_flip|thuong+cung_buoi          R1  86.03  mAP  77.64
+  rerank ain_tiep...
+  ain_tiep|flip|thuong                          R1  77.03  mAP  66.33
+  ain_tiep|flip|thuong+cung_buoi                R1  86.20  mAP  78.38
+  ain_tiep|flip|rerank                          R1  80.78  mAP  80.18
+  ain_tiep|flip|rerank+cung_buoi                R1  87.36  mAP  86.88
+  bot_r50|khong_flip|thuong                     R1  82.44  mAP  72.15
+  bot_r50|khong_flip|thuong+cung_buoi           R1  88.29  mAP  81.28
+  rerank bot_r50...
+  bot_r50|flip|thuong                           R1  82.83  mAP  72.99
+  bot_r50|flip|thuong+cung_buoi                 R1  88.68  mAP  81.85
+  bot_r50|flip|rerank                           R1  82.16  mAP  81.98
+  bot_r50|flip|rerank+cung_buoi                 R1  88.02  mAP  87.28
+  ghep_2osnet|khong_flip|thuong                 R1  81.94  mAP  73.18
+  ghep_2osnet|khong_flip|thuong+cung_buoi       R1  88.68  mAP  82.61
+  rerank ghep_2osnet...
+  ghep_2osnet|flip|thuong                       R1  81.78  mAP  73.69
+  ghep_2osnet|flip|thuong+cung_buoi             R1  88.40  mAP  83.03
+  ghep_2osnet|flip|rerank                       R1  82.72  mAP  83.92
+  ghep_2osnet|flip|rerank+cung_buoi             R1  87.85  mAP  88.89
+  ghep_bot_osnet|khong_flip|thuong              R1  86.09  mAP  77.64
+  ghep_bot_osnet|khong_flip|thuong+cung_buoi    R1  91.33  mAP  85.10
+  rerank ghep_bot_osnet...
+  ghep_bot_osnet|flip|thuong                    R1  86.42  mAP  78.24
+  ghep_bot_osnet|flip|thuong+cung_buoi          R1  91.22  mAP  85.50
+  ghep_bot_osnet|flip|rerank                    R1  85.42  mAP  85.97
+  ghep_bot_osnet|flip|rerank+cung_buoi          R1  89.29  mAP  89.88
+  ghep_3|khong_flip|thuong                      R1  86.36  mAP  78.96
+  ghep_3|khong_flip|thuong+cung_buoi            R1  91.33  mAP  86.32
+  rerank ghep_3...
+  ghep_3|flip|thuong                            R1  86.64  mAP  79.44
+  ghep_3|flip|thuong+cung_buoi                  R1  91.33  mAP  86.58
+  ghep_3|flip|rerank                            R1  86.53  mAP  86.84
+  ghep_3|flip|rerank+cung_buoi                  R1  90.28  mAP  90.55
+
+=== exp5_wearable_to_aerial: 2340 query, 12568 gallery ===
+  ain_dangguon|khong_flip|thuong                R1  20.13  mAP  13.43
+  ain_dangguon|khong_flip|thuong+cung_buoi      R1  40.81  mAP  31.71
+  rerank ain_dangguon...
+  ain_dangguon|flip|thuong                      R1  20.34  mAP  13.54
+  ain_dangguon|flip|thuong+cung_buoi            R1  40.77  mAP  31.87
+  ain_dangguon|flip|rerank                      R1  16.11  mAP  14.58
+  ain_dangguon|flip|rerank+cung_buoi            R1  38.80  mAP  32.42
+  ain_imagenet|khong_flip|thuong                R1  79.96  mAP  68.93
+  ain_imagenet|khong_flip|thuong+cung_buoi      R1  86.54  mAP  78.21
+  rerank ain_imagenet...
+  ain_imagenet|flip|thuong                      R1  80.47  mAP  69.98
+  ain_imagenet|flip|thuong+cung_buoi            R1  86.67  mAP  78.99
+  ain_imagenet|flip|rerank                      R1  78.38  mAP  81.06
+  ain_imagenet|flip|rerank+cung_buoi            R1  85.26  mAP  86.85
+  ain_tiep|khong_flip|thuong                    R1  75.21  mAP  64.09
+  ain_tiep|khong_flip|thuong+cung_buoi          R1  84.44  mAP  77.09
+  rerank ain_tiep...
+  ain_tiep|flip|thuong                          R1  74.70  mAP  64.69
+  ain_tiep|flip|thuong+cung_buoi                R1  84.66  mAP  77.60
+  ain_tiep|flip|rerank                          R1  75.77  mAP  78.05
+  ain_tiep|flip|rerank+cung_buoi                R1  83.46  mAP  85.70
+  bot_r50|khong_flip|thuong                     R1  82.56  mAP  72.33
+  bot_r50|khong_flip|thuong+cung_buoi           R1  87.74  mAP  80.94
+  rerank bot_r50...
+  bot_r50|flip|thuong                           R1  83.46  mAP  73.54
+  bot_r50|flip|thuong+cung_buoi                 R1  87.86  mAP  81.64
+  bot_r50|flip|rerank                           R1  83.03  mAP  81.00
+  bot_r50|flip|rerank+cung_buoi                 R1  86.67  mAP  85.90
+  ghep_2osnet|khong_flip|thuong                 R1  82.44  mAP  73.50
+  ghep_2osnet|khong_flip|thuong+cung_buoi       R1  89.36  mAP  82.40
+  rerank ghep_2osnet...
+  ghep_2osnet|flip|thuong                       R1  82.82  mAP  74.02
+  ghep_2osnet|flip|thuong+cung_buoi             R1  89.10  mAP  82.74
+  ghep_2osnet|flip|rerank                       R1  81.20  mAP  83.24
+  ghep_2osnet|flip|rerank+cung_buoi             R1  87.05  mAP  88.64
+  ghep_bot_osnet|khong_flip|thuong              R1  86.20  mAP  78.05
+  ghep_bot_osnet|khong_flip|thuong+cung_buoi    R1  90.00  mAP  84.36
+  rerank ghep_bot_osnet...
+  ghep_bot_osnet|flip|thuong                    R1  86.24  mAP  78.60
+  ghep_bot_osnet|flip|thuong+cung_buoi          R1  90.21  mAP  84.79
+  ghep_bot_osnet|flip|rerank                    R1  85.00  mAP  84.49
+  ghep_bot_osnet|flip|rerank+cung_buoi          R1  88.21  mAP  88.40
+  ghep_3|khong_flip|thuong                      R1  86.37  mAP  79.03
+  ghep_3|khong_flip|thuong+cung_buoi            R1  90.56  mAP  85.39
+  rerank ghep_3...
+  ghep_3|flip|thuong                            R1  86.71  mAP  79.51
+  ghep_3|flip|thuong+cung_buoi                  R1  90.68  mAP  85.73
+  ghep_3|flip|rerank                            R1  84.27  mAP  85.34
+  ghep_3|flip|rerank+cung_buoi                  R1  87.95  mAP  89.37
+
+Đã ghi dt2_handoff/predictions/VN03b-tong/ket_qua_nang_cap.csv

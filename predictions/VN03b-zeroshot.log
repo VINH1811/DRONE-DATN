@@ -1,0 +1,39 @@
+
+=== exp1_aerial_to_cctv: 2356 query, 6347 gallery ===
+  nạp 550/552 tensor, bỏ 2 tensor lệch (thường là tầng phân loại)
+  ain_dangguon|khong_flip|thuong                R1  33.74  mAP  22.24
+  ain_dangguon|khong_flip|thuong+cung_buoi      R1  55.98  mAP  43.84
+  rerank ain_dangguon...
+  ain_dangguon|flip|thuong                      R1  33.40  mAP  22.35
+  ain_dangguon|flip|thuong+cung_buoi            R1  56.28  mAP  44.02
+  ain_dangguon|flip|rerank                      R1  33.74  mAP  28.96
+  ain_dangguon|flip|rerank+cung_buoi            R1  56.20  mAP  48.72
+
+=== exp2_aerial_to_wearable: 2209 query, 12912 gallery ===
+  ain_dangguon|khong_flip|thuong                R1  26.48  mAP  15.64
+  ain_dangguon|khong_flip|thuong+cung_buoi      R1  50.20  mAP  36.61
+  rerank ain_dangguon...
+  ain_dangguon|flip|thuong                      R1  27.07  mAP  15.91
+  ain_dangguon|flip|thuong+cung_buoi            R1  51.11  mAP  36.96
+  ain_dangguon|flip|rerank                      R1  27.16  mAP  18.75
+  ain_dangguon|flip|rerank+cung_buoi            R1  50.79  mAP  38.58
+
+=== exp4_cctv_to_aerial: 1811 query, 14362 gallery ===
+  ain_dangguon|khong_flip|thuong                R1  27.89  mAP  19.48
+  ain_dangguon|khong_flip|thuong+cung_buoi      R1  50.19  mAP  40.75
+  rerank ain_dangguon...
+  ain_dangguon|flip|thuong                      R1  27.11  mAP  19.65
+  ain_dangguon|flip|thuong+cung_buoi            R1  50.58  mAP  41.12
+  ain_dangguon|flip|rerank                      R1  25.40  mAP  26.11
+  ain_dangguon|flip|rerank+cung_buoi            R1  49.70  mAP  45.05
+
+=== exp5_wearable_to_aerial: 2340 query, 12568 gallery ===
+  ain_dangguon|khong_flip|thuong                R1  20.17  mAP  13.43
+  ain_dangguon|khong_flip|thuong+cung_buoi      R1  40.85  mAP  31.71
+  rerank ain_dangguon...
+  ain_dangguon|flip|thuong                      R1  20.34  mAP  13.54
+  ain_dangguon|flip|thuong+cung_buoi            R1  40.81  mAP  31.88
+  ain_dangguon|flip|rerank                      R1  16.11  mAP  14.58
+  ain_dangguon|flip|rerank+cung_buoi            R1  38.80  mAP  32.42
+
+Đã ghi dt2_handoff/predictions/VN03b-zeroshot/ket_qua_nang_cap.csv

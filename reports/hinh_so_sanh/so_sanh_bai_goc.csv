@@ -1,0 +1,45 @@
+nguon,mo_hinh,huan_luyen,chieu,mAP,Rank1,trich_dan
+bai_goc,Swin,train AG-ReID.v2,A→C,57.66,68.76,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,Swin,train AG-ReID.v2,A→W,56.15,68.49,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,Swin,train AG-ReID.v2,C→A,57.7,68.8,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,Swin,train AG-ReID.v2,W→A,53.9,64.4,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,HRNet-18,train AG-ReID.v2,A→C,65.07,75.21,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,HRNet-18,train AG-ReID.v2,A→W,66.17,76.26,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,HRNet-18,train AG-ReID.v2,C→A,66.16,76.25,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,HRNet-18,train AG-ReID.v2,W→A,66.17,76.25,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,SwinV2,train AG-ReID.v2,A→C,66.09,76.44,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,SwinV2,train AG-ReID.v2,A→W,69.09,80.08,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,SwinV2,train AG-ReID.v2,C→A,62.14,77.11,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,SwinV2,train AG-ReID.v2,W→A,65.61,74.53,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,MGN (R50),train AG-ReID.v2,A→C,70.17,82.09,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,MGN (R50),train AG-ReID.v2,A→W,78.66,88.14,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,MGN (R50),train AG-ReID.v2,C→A,72.41,84.21,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,MGN (R50),train AG-ReID.v2,W→A,73.73,84.06,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,BoT (R50),train AG-ReID.v2,A→C,71.49,80.73,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,BoT (R50),train AG-ReID.v2,A→W,75.98,86.06,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,BoT (R50),train AG-ReID.v2,C→A,69.67,79.46,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,BoT (R50),train AG-ReID.v2,W→A,72.41,82.69,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,BoT (R50) + Attributes,train AG-ReID.v2,A→C,72.19,81.43,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,BoT (R50) + Attributes,train AG-ReID.v2,A→W,76.68,86.66,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,BoT (R50) + Attributes,train AG-ReID.v2,C→A,70.37,80.15,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,BoT (R50) + Attributes,train AG-ReID.v2,W→A,73.11,83.29,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,SBS (R50),train AG-ReID.v2,A→C,72.04,81.96,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,SBS (R50),train AG-ReID.v2,A→W,78.94,88.14,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,SBS (R50),train AG-ReID.v2,C→A,73.89,84.1,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,SBS (R50),train AG-ReID.v2,W→A,75.01,84.66,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,SBS (R50) + Attributes,train AG-ReID.v2,A→C,72.74,82.56,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,SBS (R50) + Attributes,train AG-ReID.v2,A→W,79.64,88.74,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,SBS (R50) + Attributes,train AG-ReID.v2,C→A,74.59,84.8,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,SBS (R50) + Attributes,train AG-ReID.v2,W→A,75.71,85.26,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,V2E (ViT) - tác giả,train AG-ReID.v2,A→C,80.72,88.77,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,V2E (ViT) - tác giả,train AG-ReID.v2,A→W,84.85,93.62,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,V2E (ViT) - tác giả,train AG-ReID.v2,C→A,78.51,87.86,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+bai_goc,V2E (ViT) - tác giả,train AG-ReID.v2,W→A,80.11,88.61,"Nguyen et al., AG-ReID.v2, IEEE TIFS 19:2896-2908 (2024); arXiv 2401.02634v2, Table VI"
+nhom,OSNet-AIN đa nguồn (nhóm),không (zero-shot),A→C,22.2167,33.6163,dt2_handoff/metrics/ket_qua_chuan.csv
+nhom,OSNet-AIN đa nguồn (nhóm),không (zero-shot),A→W,15.6415,26.5278,dt2_handoff/metrics/ket_qua_chuan.csv
+nhom,OSNet-AIN đa nguồn (nhóm),không (zero-shot),C→A,19.4404,27.8851,dt2_handoff/metrics/ket_qua_chuan.csv
+nhom,OSNet-AIN đa nguồn (nhóm),không (zero-shot),W→A,13.4201,20.1282,dt2_handoff/metrics/ket_qua_chuan.csv
+nhom,OSNet MSMT17 (nhóm),không (zero-shot),A→C,5.6196,9.5501,dt2_handoff/metrics/ket_qua_chuan.csv
+nhom,OSNet MSMT17 (nhóm),không (zero-shot),A→W,4.664,8.7823,dt2_handoff/metrics/ket_qua_chuan.csv
+nhom,OSNet MSMT17 (nhóm),không (zero-shot),C→A,5.0481,9.0006,dt2_handoff/metrics/ket_qua_chuan.csv
+nhom,OSNet MSMT17 (nhóm),không (zero-shot),W→A,4.4304,8.7179,dt2_handoff/metrics/ket_qua_chuan.csv

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+# Không commit dữ liệu, trọng số, đặc trưng trích xuất
+data/*
+!data/README.md
+models/
+checkpoints/**/*.pth
+*.pt
+*.onnx
+*.zip
+results/*/dac_trung/
+predictions/*/dac_trung/
+~$*

@@ -1,0 +1,17 @@
+{
+  "goc": "D:/Data/AG-ReID.v2",
+  "ckpt": "dt2_handoff/checkpoints/VN03b-ain-imagenet/model.pth",
+  "model": "osnet_ain_x1_0",
+  "lo": 64,
+  "run_id": "VN0708-ain-huanluyen-20261018",
+  "lenh": "dt2_handoff/src/vn07_vn08_ban_giao.py --goc D:/Data/AG-ReID.v2 --ckpt dt2_handoff/checkpoints/VN03b-ain-imagenet/model.pth --run-id VN0708-ain-huanluyen-20261018",
+  "far_muc_tieu": 0.1,
+  "nhom_thuoc_tinh_giong_ao": [
+    "upper",
+    "lower",
+    "bag",
+    "haircolor"
+  ],
+  "quy_tac_chia_phien": "ngay som -> phien 1 toi khi du 50% truy van",
+  "checkpoint_sha256": "422c71544d3b294026538c6e43f4bc612bd52966eca416540a49b719f8c77cce"
+}
