@@ -1,0 +1,17 @@
+# Không commit dữ liệu lớn, trọng số, video demo và log bay PX4
+data/
+weights/
+runs/
+*.pt
+*.pth
+*.onnx
+*.mp4
+*.avi
+*.ulg
+*.zip
+__pycache__/
+*.pyc
+.venv/
+# Ghi đè quy tắc models/ ở root .gitignore để giữ lại model Gazebo 3D của ĐT1
+!sim/models/
+!sim/models/**

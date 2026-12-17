@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <world name="dt1_follow_arena">
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+
+    <scene>
+      <grid>true</grid>
+      <ambient>0.48 0.48 0.48 1</ambient>
+      <background>0.72 0.80 0.88 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light name="sunUTC" type="directional">
+      <pose>0 0 500 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1.0</intensity>
+      <direction>0.15 0.45 -0.88</direction>
+      <diffuse>0.92 0.92 0.90 1</diffuse>
+      <specular>0.25 0.25 0.25 1</specular>
+      <attenuation>
+        <range>2000</range>
+        <linear>0</linear>
+        <constant>1</constant>
+        <quadratic>0</quadratic>
+      </attenuation>
+    </light>
+
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>47.397971057728974</latitude_deg>
+      <longitude_deg>8.546163739800146</longitude_deg>
+      <elevation>488</elevation>
+    </spherical_coordinates>
+
+    <!-- Mặt sân chính + các vạch kẻ ô tham chiếu mỗi 2 m để trực quan hóa chuyển động -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>200 200</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction><ode/></friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name="ground_base">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>200 200</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.55 0.58 0.54 1</ambient>
+            <diffuse>0.58 0.62 0.56 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+        <!-- Vạch kẻ đường dọc trục X (mỗi 2m từ Y=-4 đến Y=12) -->
+        <visual name="line_x_0"><pose>6 0 0.005 0 0 0</pose><geometry><box><size>24 0.08 0.005</size></box></geometry><material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material></visual>
+        <visual name="line_x_2"><pose>6 2 0.005 0 0 0</pose><geometry><box><size>24 0.06 0.005</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+        <visual name="line_x_4"><pose>6 4 0.005 0 0 0</pose><geometry><box><size>24 0.06 0.005</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+        <visual name="line_x_6"><pose>6 6 0.005 0 0 0</pose><geometry><box><size>24 0.06 0.005</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+        <visual name="line_x_8"><pose>6 8 0.005 0 0 0</pose><geometry><box><size>24 0.08 0.005</size></box></geometry><material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material></visual>
+        <visual name="line_x_10"><pose>6 10 0.005 0 0 0</pose><geometry><box><size>24 0.06 0.005</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+        <!-- Vạch kẻ đường dọc trục Y (mỗi 2m từ X=0 đến X=14) -->
+        <visual name="line_y_0"><pose>0 4 0.005 0 0 0</pose><geometry><box><size>0.08 18 0.005</size></box></geometry><material><ambient>0.95 0.75 0.1 1</ambient><diffuse>0.95 0.75 0.1 1</diffuse></material></visual>
+        <visual name="line_y_2"><pose>2 4 0.005 0 0 0</pose><geometry><box><size>0.06 18 0.005</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+        <visual name="line_y_4"><pose>4 4 0.005 0 0 0</pose><geometry><box><size>0.06 18 0.005</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+        <visual name="line_y_6"><pose>6 4 0.005 0 0 0</pose><geometry><box><size>0.06 18 0.005</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+        <visual name="line_y_8"><pose>8 4 0.005 0 0 0</pose><geometry><box><size>0.06 18 0.005</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+        <visual name="line_y_10"><pose>10 4 0.005 0 0 0</pose><geometry><box><size>0.08 18 0.005</size></box></geometry><material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material></visual>
+        <visual name="line_y_12"><pose>12 4 0.005 0 0 0</pose><geometry><box><size>0.06 18 0.005</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Mái che 3D thật (1.8m x 2.4m tại x in [5.5, 7.3], y in [5.8, 8.2], z in [2.05, 2.35]) -->
+    <!-- Bóng che dưới góc nhìn camera nghiêng 35° phủ khoảng 2.5-3.0m -> che khuất thật ~2.0-2.5s rồi hiện lại ở x <= 2.5 -->
+    <model name="occlusion_canopy">
+      <static>true</static>
+      <link name="structure">
+        <visual name="roof_visual">
+          <pose>6.4 7.0 2.20 0 0 0</pose>
+          <geometry><box><size>1.8 2.4 0.30</size></box></geometry>
+          <material>
+            <ambient>0.72 0.30 0.22 1</ambient>
+            <diffuse>0.78 0.34 0.25 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name="roof_collision">
+          <pose>6.4 7.0 2.20 0 0 0</pose>
+          <geometry><box><size>1.8 2.4 0.30</size></box></geometry>
+        </collision>
+        <visual name="pillar_south">
+          <pose>6.4 5.90 1.025 0 0 0</pose>
+          <geometry><box><size>0.20 0.18 2.05</size></box></geometry>
+          <material>
+            <ambient>0.35 0.35 0.38 1</ambient>
+            <diffuse>0.40 0.40 0.44 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pillar_north">
+          <pose>6.4 8.10 1.025 0 0 0</pose>
+          <geometry><box><size>0.20 0.18 2.05</size></box></geometry>
+          <material>
+            <ambient>0.35 0.35 0.38 1</ambient>
+            <diffuse>0.40 0.40 0.44 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Actor mục tiêu: gốc xương hông z=1.0m để chân đứng chuẩn trên mặt đất z=0 -->
+    <!-- Quỹ đạo đa hướng khép kín (42s): đi thẳng Đông -> rẽ 90 độ Bắc -> đi Tây xuyên qua gầm mái che 3D -> về điểm đầu -->
+    <actor name="target_human">
+      <skin>
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walk">
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <scale>1.0</scale>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>true</loop>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="walk">
+          <!-- Khởi đầu tại x=5.0, y=0.0 (ngay tâm camera khi drone cất cánh lên 4.0m) -->
+          <waypoint>
+            <time>0.0</time>
+            <pose>5.0 0.0 1.0 0 0 0.0</pose>
+          </waypoint>
+          <!-- Giai đoạn 1: Đi thẳng hướng Đông (+X) ~0.63 m/s -->
+          <waypoint>
+            <time>8.0</time>
+            <pose>10.0 0.0 1.0 0 0 0.0</pose>
+          </waypoint>
+          <!-- Rẽ 90 độ sang hướng Bắc (+Y) -->
+          <waypoint>
+            <time>9.0</time>
+            <pose>10.0 0.2 1.0 0 0 1.5708</pose>
+          </waypoint>
+          <!-- Giai đoạn 2: Đi thẳng hướng Bắc ~0.76 m/s -->
+          <waypoint>
+            <time>18.0</time>
+            <pose>10.0 7.0 1.0 0 0 1.5708</pose>
+          </waypoint>
+          <!-- Rẽ 90 độ sang hướng Tây (-X) -->
+          <waypoint>
+            <time>19.0</time>
+            <pose>9.8 7.0 1.0 0 0 3.1416</pose>
+          </waypoint>
+          <!-- Giai đoạn 3: Đi ngang qua gầm mái che 3D tại x in [5.2, 6.8] (che khuất thật ~2.0-2.4s) -->
+          <waypoint>
+            <time>31.0</time>
+            <pose>2.0 7.0 1.0 0 0 3.1416</pose>
+          </waypoint>
+          <!-- Rẽ quay về điểm xuất phát -->
+          <waypoint>
+            <time>32.0</time>
+            <pose>2.2 6.6 1.0 0 0 -1.16</pose>
+          </waypoint>
+          <waypoint>
+            <time>42.0</time>
+            <pose>5.0 0.0 1.0 0 0 -1.16</pose>
+          </waypoint>
+        </trajectory>
+      </script>
+    </actor>
+  </world>
+</sdf>

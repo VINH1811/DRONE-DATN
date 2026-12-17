@@ -1,0 +1,19 @@
+{
+  "source": "yolo",
+  "total_ticks": 1243,
+  "flight_duration_s": 62.1,
+  "measured_heartbeat_hz": 20.0,
+  "heartbeat_dt_p50_ms": 50.0,
+  "heartbeat_dt_p95_ms": 52.82,
+  "takeoff_reached_alt_m": 3.84,
+  "e2e_latency_min_ms": 27.14,
+  "e2e_latency_p50_ms": 71.41,
+  "e2e_latency_p95_ms": 106.19,
+  "dist_estimation_mae_m": 0.541,
+  "dist_tracking_mae_m": 1.01,
+  "entered_lost_hold": true,
+  "entered_lost_scan": false,
+  "recovered_from_loss": true,
+  "offboard_dropped_unintentionally": false,
+  "telemetry_csv": "/mnt/f/DoAnTotNghiep/source/NCKH-DO_AN-DRONE/dt1_follow/outputs/closedloop_yolo_telemetry.csv"
+}

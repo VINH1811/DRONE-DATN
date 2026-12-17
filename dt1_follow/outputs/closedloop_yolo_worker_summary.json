@@ -1,0 +1,11 @@
+{
+  "weights": "/mnt/f/DoAnTotNghiep/source/NCKH-DO_AN-DRONE/dt1_follow/weights/detectors/yolo11s.pt",
+  "imgsz": 960,
+  "half_fp16": true,
+  "processed_frames": 910,
+  "detected_frames": 787,
+  "detection_rate": 0.8648,
+  "yolo_infer_p50_ms": 27.61,
+  "yolo_infer_p95_ms": 36.57,
+  "video_path": "/mnt/f/DoAnTotNghiep/source/NCKH-DO_AN-DRONE/dt1_follow/outputs/closedloop_yolo_demo.mp4"
+}

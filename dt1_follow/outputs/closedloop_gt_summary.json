@@ -1,0 +1,19 @@
+{
+  "source": "gt",
+  "total_ticks": 1239,
+  "flight_duration_s": 61.9,
+  "measured_heartbeat_hz": 20.0,
+  "heartbeat_dt_p50_ms": 50.0,
+  "heartbeat_dt_p95_ms": 51.91,
+  "takeoff_reached_alt_m": 3.85,
+  "e2e_latency_min_ms": 0.13,
+  "e2e_latency_p50_ms": 3.82,
+  "e2e_latency_p95_ms": 8.72,
+  "dist_estimation_mae_m": 0.404,
+  "dist_tracking_mae_m": 1.147,
+  "entered_lost_hold": false,
+  "entered_lost_scan": false,
+  "recovered_from_loss": false,
+  "offboard_dropped_unintentionally": false,
+  "telemetry_csv": "/mnt/f/DoAnTotNghiep/source/NCKH-DO_AN-DRONE/dt1_follow/outputs/closedloop_gt_telemetry.csv"
+}
