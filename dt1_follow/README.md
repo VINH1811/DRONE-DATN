@@ -11,6 +11,7 @@ dt1_follow/
 │   ├── bytetrack.yaml               # Cấu hình ByteTrack chuẩn
 │   └── visdrone_person_train.yaml   # Siêu tham số huấn luyện YOLO11s 2 lớp người
 ├── docs/
+│   ├── HUONG_DAN_CAI_DAT_VA_CHAY.md # Hướng dẫn cài đặt từ máy trắng & chạy mô phỏng
 │   └── HUONG_DAN_CHAY_PX4_GAZEBO.md # Sổ tay vận hành & debug PX4 + Gazebo trên WSL2
 ├── notebooks/
 │   └── train_yolo11s_visdrone_person.ipynb  # Notebook đa năng Colab / Kaggle (imgsz=1280)
@@ -34,7 +35,7 @@ dt1_follow/
 
 ## 2. Chạy nhanh
 
-Xem hướng dẫn chi tiết từng bước và xử lý lỗi WSL2 tại [`docs/HUONG_DAN_CHAY_PX4_GAZEBO.md`](docs/HUONG_DAN_CHAY_PX4_GAZEBO.md).
+Xem hướng dẫn cài đặt từ đầu tại [`docs/HUONG_DAN_CAI_DAT_VA_CHAY.md`](docs/HUONG_DAN_CAI_DAT_VA_CHAY.md) và sổ tay debug/xử lý lỗi tại [`docs/HUONG_DAN_CHAY_PX4_GAZEBO.md`](docs/HUONG_DAN_CHAY_PX4_GAZEBO.md).
 
 ```bash
 # Chạy unit tests
