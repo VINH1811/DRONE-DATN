@@ -80,21 +80,49 @@ def trich(model, tap, thiet_bi, lo, flip):
     return torch.cat(ds).numpy()
 
 
+_SHA = {}
+
+
+def sha_tep(duong_dan):
+    """SHA256 của checkpoint, tính một lần cho mỗi file."""
+    if duong_dan not in _SHA:
+        import hashlib
+        h = hashlib.sha256()
+        with open(duong_dan, "rb") as f:
+            for b in iter(lambda: f.read(1 << 22), b""):
+                h.update(b)
+        _SHA[duong_dan] = h.hexdigest()
+    return _SHA[duong_dan]
+
+
 def dac_trung(ten, ten_model, ckpt, goc, pfile, ra, thiet_bi, lo, flip, cache_mh):
-    """Đặc trưng query, gallery của một mô hình trên một protocol, có lưu đệm."""
+    """Đặc trưng query, gallery của một mô hình trên một protocol, có lưu đệm.
+
+    File đệm lưu kèm SHA256 của checkpoint. Nếu checkpoint đã đổi (ví dụ huấn luyện lại với
+    seed khác nhưng giữ tên), đặc trưng được tính lại thay vì lặng lẽ dùng bản cũ.
+    """
     p = os.path.splitext(os.path.basename(pfile))[0]
     f = os.path.join(ra, "dac_trung", f"{ten}_{p}_{'flip' if flip else 'thuong'}.npz")
+    sha = sha_tep(ckpt)
     if os.path.exists(f):
         z = np.load(f)
-        return z["qf"], z["gf"]
+        if "sha256" not in z.files:
+            print(f"  CẢNH BÁO: {os.path.basename(f)} không ghi SHA checkpoint (bản đệm cũ). "
+                  f"Xoá thư mục dac_trung/ nếu đã đổi checkpoint.", flush=True)
+            return z["qf"].astype(np.float32), z["gf"].astype(np.float32)
+        if str(z["sha256"]) == sha:
+            return z["qf"].astype(np.float32), z["gf"].astype(np.float32)
+        print(f"  {os.path.basename(f)}: checkpoint đã đổi, tính lại đặc trưng", flush=True)
     if ten not in cache_mh:
         cache_mh[ten] = dung_mo_hinh(ten_model, ckpt, thiet_bi)
     q_ds, g_ds = doc_protocol(pfile)
     qf = trich(cache_mh[ten][0], TapAnh(goc, q_ds, False), thiet_bi, lo, flip)
     gf = trich(cache_mh[ten][0], TapAnh(goc, g_ds, False), thiet_bi, lo, flip)
     os.makedirs(os.path.dirname(f), exist_ok=True)
-    np.savez_compressed(f, qf=qf.astype(np.float16), gf=gf.astype(np.float16))
-    return qf, gf
+    qf, gf = qf.astype(np.float16), gf.astype(np.float16)
+    np.savez_compressed(f, qf=qf, gf=gf, sha256=np.array(sha))
+    # trả về đúng bản đã lưu (fp16) để lần chạy đầu và các lần dùng đệm cho cùng kết quả
+    return qf.astype(np.float32), gf.astype(np.float32)
 
 
 def nhan(goc, pfile):

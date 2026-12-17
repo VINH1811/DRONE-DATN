@@ -103,7 +103,9 @@ class LayTheoNguoi(Sampler):
             for s in range(0, len(idx) - self.k + 1, self.k):
                 khoi.append(idx[s:s + self.k])
         self.rng.shuffle(khoi)
-        # gom thành lô sao cho mỗi lô có P danh tính khác nhau
+        # Gom các khối K ảnh đã xáo trộn thành lô P × K. Khác RandomIdentitySampler của BoT:
+        # KHÔNG bảo đảm P danh tính khác nhau trong một lô (ước tính khoảng 15% số lô có một
+        # danh tính lặp lại). Giữ nguyên để tái lập đúng các checkpoint VN03b đã báo cáo.
         lo, dang = [], []
         for b in khoi:
             dang.extend(b)

@@ -9,6 +9,23 @@ Trường Đại học Đại Nam.
 
 **Đọc trước:** [Báo cáo phương pháp](reports/BaoCao_PhuongPhap_DT2.pdf) ([bản Markdown](reports/BaoCao_PhuongPhap_DT2.md)).
 
+## Cấu trúc theo đề tài con
+
+Kho này chứa mã của cả nhóm. Mỗi đề tài con nằm trong thư mục riêng, có README và môi trường
+Python riêng. **Không cài chung một môi trường** vì các đề tài ghim phiên bản torch khác nhau.
+
+| Thư mục | Đề tài con | Phụ trách | Nội dung |
+|---|---|---|---|
+| Thư mục gốc (`src/`, `reports/`, …) | **ĐT2** — bàn giao mục tiêu camera mặt đất sang drone | Nguyễn Văn Vinh | Tài liệu này |
+| `dt1_follow/` | **ĐT1** — drone bám theo người (PX4 + Gazebo) | Việt | Mã điều khiển và mô phỏng đang ở nhánh `dt1`, chờ merge. Trên `main` hiện mới có gói phát hiện, cắt ảnh người M3 (`dt1_follow/packages/`) |
+| `dt3_retrieval/` | **ĐT3** — tìm người theo mô tả tiếng Việt | Lương | M-CLIP/OpenCLIP, kiểm thử, pipeline pilot |
+
+**Giao tiếp giữa các đề tài:** ĐT3 tìm người theo mô tả. ĐT2 nhận lại người đó từ góc nhìn drone và
+quyết định có bàn giao hay không (`handoff_M9/`). ĐT1 nhận mục tiêu và điều khiển drone bám theo.
+
+**Quy tắc dữ liệu chung:** không commit ảnh, video, khung hình hay ảnh cắt người trong khuôn viên
+trường vào bất kỳ thư mục nào, kể cả `data/splits/`. Kho này để công khai.
+
 ## Bài toán
 
 Camera mặt đất phát hiện người cần tìm, rồi giao người đó cho drone bám theo. Muốn giao được phải

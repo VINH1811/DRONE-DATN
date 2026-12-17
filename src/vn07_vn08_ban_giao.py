@@ -18,8 +18,10 @@ Thiết kế, chốt trước khi chạy:
             khi đó mọi lần chấp nhận bàn giao đều là sai
   Giống áo  truy vấn mà ứng viên có người KHÁC trùng loại áo, quần, túi và màu
             tóc (thuộc tính chính thức của AG-ReID.v2)
-  Ngưỡng τ  nhỏ nhất sao cho tỉ lệ chấp nhận nhầm khi vắng mặt <= 10% trên
-            PHIÊN 1. Khoá cố định, áp nguyên cho phiên 2.
+  Ngưỡng τ  lượng tử 90% của điểm khi vắng mặt trên PHIÊN 1, khoá cố định rồi áp
+            nguyên cho phiên 2. Mặc định dùng lượng tử nội suy như lần chạy đã báo
+            cáo, nên tỉ lệ nhận nhầm trên phiên 1 xấp xỉ 10% (đo được 10,08%). Thêm
+            --nguong-chat để bảo đảm <= 10% đúng nghĩa.
   Quyết định điểm cosine cao nhất >= τ -> bàn giao cho người đó; ngược lại từ chối
 
 Chạy:
@@ -118,7 +120,8 @@ def cham_mot_phien(qf, qpid, gf, gpid, chu_ky, dung_T: bool):
     _, Tg, _ = giai_ma(gpid)
     S = qf @ gf.T                                          # cosine, đã chuẩn hoá L2
     n = len(qpid)
-    out = {k: np.zeros(n) for k in ("s_co", "dung", "s_vang", "giong_ao", "n_ung_vien")}
+    out = {k: np.zeros(n) for k in ("s_co", "dung", "s_vang", "giong_ao", "n_ung_vien",
+                                    "n_nguoi_ung_vien")}
     out["pid_du_doan"] = np.zeros(n, dtype=np.int64)
     out["g_chon"] = np.zeros(n, dtype=np.int64)
     for i in range(n):
@@ -137,6 +140,7 @@ def cham_mot_phien(qf, qpid, gf, gpid, chu_ky, dung_T: bool):
         out["giong_ao"][i] = float(ck is not None and
                                    any(chu_ky.get(int(p)) == ck for p in nguoi_khac))
         out["n_ung_vien"][i] = len(idx)
+        out["n_nguoi_ung_vien"][i] = len(set(gpid[idx].tolist()))
     return out
 
 
@@ -164,6 +168,8 @@ def main() -> int:
     ap.add_argument("--model", default="osnet_ain_x1_0")
     ap.add_argument("--lo", type=int, default=64)
     ap.add_argument("--run-id", default=RUN_ID, help="đổi khi chạy lại với mô hình khác")
+    ap.add_argument("--nguong-chat", action="store_true",
+                    help="chọn τ sao cho nhận nhầm khi vắng mặt trên phiên 1 <= 10%% đúng nghĩa")
     a = ap.parse_args()
 
     import torch
@@ -184,7 +190,9 @@ def main() -> int:
 
     hang, m9, tong = [], [], {}
     meta = dict(run_id=RUN_ID, date=date.today().isoformat(), commit=commit_hien_tai(),
-                dataset="AG-ReID.v2 (mo phong pilot)", model="osnet_ain_x1_0_dangguon",
+                dataset="AG-ReID.v2 (mo phong pilot)",
+                model=f"{a.model}:{os.path.basename(os.path.dirname(a.ckpt)) or a.ckpt}"
+                      f"/{os.path.basename(a.ckpt)}",
                 checkpoint_sha256=sha[:16], precision="fp32",
                 hardware="RTX 3060 Laptop 6GB")
 
@@ -225,7 +233,13 @@ def main() -> int:
         for dk in ("A", "B"):
             o1 = kq[(1, dk)]
             # τ nhỏ nhất để chấp nhận nhầm khi vắng mặt <= 10% trên phiên 1
-            tau = float(np.quantile(o1["s_vang"], 1 - FAR_MUC_TIEU))
+            if a.nguong_chat:
+                # τ nhỏ nhất mà số ca vắng mặt có điểm >= τ không vượt 10%
+                s_giam = np.sort(o1["s_vang"])[::-1]
+                k = int(np.floor(FAR_MUC_TIEU * len(s_giam)))
+                tau = float(np.nextafter(s_giam[k], np.inf))
+            else:
+                tau = float(np.quantile(o1["s_vang"], 1 - FAR_MUC_TIEU))
             tong[(ten, dk)] = {"tau": tau}
             ten_dk = "ngoai hinh" if dk == "A" else "ngoai hinh + cung buoi"
             for phien in (1, 2):
@@ -236,7 +250,8 @@ def main() -> int:
                 n = len(o["s_co"])
                 r1 = bootstrap(o["dung"])
                 ghi(sp, vai, "Rank1_khong_nguong", *r1, n, ten_dk,
-                    chance=round(float(np.mean(1.0 / o["n_ung_vien"])) * 100, 4))
+                    # Rank-1 ngẫu nhiên = 1 / số NGƯỜI ứng viên (không phải số ảnh)
+                    chance=round(float(np.mean(1.0 / o["n_nguoi_ung_vien"])) * 100, 4))
                 for k in ("dung", "sai", "tu_choi"):
                     ghi(sp, vai, f"ban_giao_{k}", *bootstrap(qd[k]), n,
                         f"{ten_dk}; tau={tau:.4f} chot tren phien 1")
@@ -319,7 +334,8 @@ def main() -> int:
         w = csv.DictWriter(f, fieldnames=COT)
         w.writeheader()
         w.writerows(hang)
-    m9_ra = os.path.join(DT2, "handoff_M9")
+    # mỗi lần chạy ghi vào thư mục riêng, không ghi đè bản đã giao trước đó
+    m9_ra = os.path.join(DT2, "handoff_M9", RUN_ID)
     os.makedirs(m9_ra, exist_ok=True)
     io.open(os.path.join(m9_ra, "muc_tieu_xac_minh.json"), "w", encoding="utf-8",
             newline="\n").write(json.dumps(m9, ensure_ascii=False, indent=1) + "\n")

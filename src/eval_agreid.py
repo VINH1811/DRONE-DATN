@@ -27,7 +27,7 @@ báo cáo riêng, giữ nguyên số theo protocol gốc làm mốc.
 Chạy:
   python eval_agreid.py --goc D:/Data/AG-ReID.v2/AG-ReID.v2 \\
       --protocol D:/Data/AG-ReID.v2/exp1_aerial_to_cctv.txt \\
-      --ckpt models/osnet_ain_x1_0_msmt.pth --ra bao_cao/vn03
+      --model osnet_ain_x1_0 --ckpt models/osnet_ain_x1_0_dangguon_msdc.pth --ra bao_cao/vn03
 """
 from __future__ import annotations
 
@@ -109,8 +109,8 @@ def trich_dac_trung(model, tap: Dataset, thiet_bi: str, lo: int, fp16: bool):
 
 
 def tinh_chi_so(thu_tu: np.ndarray, q_pid, q_cam, g_pid, g_cam,
-                topk=(1, 5, 10)) -> tuple[np.ndarray, np.ndarray]:
-    """Trả về (cmc_tung_query [n_q, max(topk)], ap_tung_query [n_q]).
+                topk=(1, 5, 10)) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Trả về (cmc_tung_query [n_q, max(topk)], ap_tung_query [n_q], co_dap_an [n_q]).
 
     Loại ảnh gallery trùng CẢ danh tính LẪN camera với query — quy tắc chuẩn của
     Market-1501. Với bốn protocol này query và gallery khác camera hoàn toàn nên
